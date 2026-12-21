@@ -29,7 +29,7 @@ function Faceplate({ports,kind,situation,onOpen}:{ports:Rec[];kind:string;situat
   const n=exact?Number(r.fields.PORTA)-1-b*24:i;
   const pos=kind==='Switchs'?{gridColumn:Math.floor(n/2)+1,gridRow:n%2+1}:{gridColumn:n%12+1,gridRow:Math.floor(n/12)+1};
   const sit=situation(r),num=String(r.fields.PORTA??'').padStart(2,'0'),id=show(r.fields.IDENTIFICAÇÃO);
-  return <button key={r.id} style={pos} onClick={()=>onOpen(r)} title={'Porta '+num+' · '+id+' · '+situationLabel[sit]} aria-label={'Editar porta '+num+', '+id+', '+situationLabel[sit]} className={'port '+sit+(String(r.fields.IDENTIFICAÇÃO).includes('PF24')?' known':'')}><span>{num}</span><strong>{id}</strong></button>})}</div></div>)}</div>;
+  return <button key={r.id} style={pos} onClick={()=>onOpen(r)} title={'Porta '+num+' · '+id+' · '+situationLabel[sit]} aria-label={'Editar porta '+num+', '+id+', '+situationLabel[sit]} className={'port '+sit}><span>{num}</span><strong>{id}</strong></button>})}</div></div>)}</div>;
 }
 const recName=(r?:Rec|null)=>!r?'':r.kind==='Infor'?show(r.fields['SW - PORT']):r.kind==='Observações'?r.group_name:r.group_name+' · Porta '+String(r.fields.PORTA??'').padStart(2,'0');
 function Picker({value,onChange,values,label}:{value:string;onChange:(v:string)=>void;values:string[];label:string}){return <Select value={value} onValueChange={onChange}><SelectTrigger aria-label={label} className="picker"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">{label}</SelectItem>{values.map(v=><SelectItem key={v} value={v}>{v}</SelectItem>)}</SelectContent></Select>}
