@@ -984,6 +984,7 @@ tr:hover td {
 }
 
 .port.bad,
+.port.unid,
 .swatch.bad {
   background: #fdeceb;
 
@@ -992,7 +993,8 @@ tr:hover td {
   color: #b3261e;
 }
 
-.port.bad {
+.port.bad,
+.port.unid {
   box-shadow: inset 3px 0 0 #e0574b;
 }
 
@@ -1801,6 +1803,7 @@ html[data-theme="dark"] .swatch.free {
 }
 
 html[data-theme="dark"] .port.bad,
+html[data-theme="dark"] .port.unid,
 html[data-theme="dark"] .swatch.bad {
   background: #3a1414;
 
