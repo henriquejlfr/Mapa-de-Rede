@@ -11,13 +11,13 @@ type Rec={id:string;kind:string;group_name:string;source:string;fields:Record<st
 type Hist={id:string;record_id:string;actor:string;reason:string;before:string;after:string;created_at:string};
 const labels:Record<string,string>={'Infor':'Pontos e identificação','Switchs':'Switches','PatchPannel':'Patch panels','Observações':'Observações','history':'Histórico'};
 const show=(v:unknown)=>v===null||v===undefined||v===''?'—':String(v);
-const statusClass=(v:unknown)=>{const t=String(v??'').trim().toUpperCase();if(t==='FUNCIONANDO')return 'ok';if(/DEFEIT|QUEBR|INOPER|RUIM|SEM SINAL|DESATIV|FALH/.test(t))return 'bad';return 'other'};
+const statusClass=(v:unknown)=>{const t=String(v??'').trim().toUpperCase();if(t==='FUNCIONANDO')return 'ok';if(/DEFEIT|QUEBR|INOPER|RUIM|SEM SINAL|DESATIV|FALH|DESCONECT|PROBLEM|N[ÃA]O FUNC/.test(t))return 'bad';return 'other'};
 const tabIcon:Record<string,React.ReactNode>={Infor:<Rows3/>,Switchs:<Network/>,PatchPannel:<Cable/>,'Observações':<MessageSquareText/>,history:<History/>};
 // "SW02 - P1" → {dev:'SW02', port:1}
 const parseConn=(v:unknown)=>{const m=String(v??'').match(/^(.+?)\s*-\s*P?\s*0*(\d+)\s*$/i);return m?{dev:m[1].replace(/\s+/g,'').toUpperCase(),port:Number(m[2])}:null};
 const portKey=(dev:string,port:number)=>dev.replace(/\s+/g,'').toUpperCase()+'#'+port;
 type Situation='used'|'free'|'bad';
-const situationLabel:Record<Situation,string>={used:'Em uso',free:'Livre',bad:'Com defeito'};
+const situationLabel:Record<Situation,string>={used:'Em uso',free:'Livre',bad:'Com problema'};
 // Desenha as portas como na frente do equipamento.
 // Switch: ímpares em cima, pares embaixo, blocos de 24. Patch panel: 1–12 em cima, 13–24 embaixo.
 function Faceplate({ports,kind,situation,onOpen}:{ports:Rec[];kind:string;situation:(r:Rec)=>Situation;onOpen:(r:Rec)=>void}){

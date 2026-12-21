@@ -965,11 +965,11 @@ tr:hover td {
 /* Situações */
 .port.used,
 .swatch.used {
-  background: #fff1ea;
+  background: #ffffff;
 
-  border-color: #f0a37f;
+  border-color: #d9d8d5;
 
-  color: #a8360f;
+  color: #1c1c1c;
 }
 
 .port.free,
@@ -1788,11 +1788,11 @@ html[data-theme="dark"] .faceplate {
 
 html[data-theme="dark"] .port.used,
 html[data-theme="dark"] .swatch.used {
-  background: #3a2016;
+  background: #262625;
 
-  border-color: #9a4420;
+  border-color: #4a4a46;
 
-  color: #ffb08a;
+  color: #ececea;
 }
 
 html[data-theme="dark"] .port.free,
