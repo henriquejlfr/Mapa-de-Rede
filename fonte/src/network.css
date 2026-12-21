@@ -864,7 +864,7 @@ tr:hover td {
 .port small {
   display: flex;
 
-  justify-content: space-between;
+  justify-content: flex-end;
 
   font-size: 10px;
 
