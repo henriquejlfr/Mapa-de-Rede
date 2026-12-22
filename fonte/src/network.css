@@ -791,6 +791,30 @@ tr:hover td {
   color: var(--brand-orange);
 }
 
+.edit.remove {
+  margin-top: 8px;
+}
+
+.removedtext {
+  margin: 0;
+
+  padding: 12px;
+
+  max-height: 180px;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--border);
+
+  border-radius: 6px;
+
+  font-size: 14px;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
 
 /* =========================================================
    MAPAS / PORTAS

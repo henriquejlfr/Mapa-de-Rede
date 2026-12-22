@@ -64,6 +64,10 @@ A chave publicável fica visível no navegador por projeto. As tabelas usam RLS 
 
 Se depois recompilar o código, coloque os mesmos valores em `fonte/public/config.js`, pois a compilação recria a pasta `site-publico/` a partir da fonte.
 
+### Adicionar e excluir observações
+
+Execute `supabase-privado/04_observacoes.sql` no SQL Editor para liberar os botões **Nova observação** e **Excluir** na aba Observações. Sem ele, o site funciona normalmente e apenas não mostra esses botões. A exclusão pede um motivo e é lógica: a observação some do site, mas o texto permanece no banco e no Histórico. Para importar um backup que contenha observações adicionadas ou excluídas, execute esse arquivo antes de `02_dados.sql`.
+
 ## 4. Publicar no GitHub Pages
 
 1. Crie um repositório no GitHub, por exemplo `mapa-rede`.

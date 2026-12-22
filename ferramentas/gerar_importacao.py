@@ -40,6 +40,12 @@ def convert(source,target):
         if not isinstance(before,dict) or not isinstance(after,dict): raise ValueError('Histórico inválido')
         values=[h['id'],h['record_id'],h['actor'],h['reason'],json.dumps(before,ensure_ascii=False),json.dumps(after,ensure_ascii=False),h['created_at'],'migrado']
         lines.append('insert into public.rede_history(id,record_id,actor,reason,"before","after",created_at,origin) values ('+','.join(map(sql,values))+');')
+    # Observações adicionadas/excluídas pelo site. O destino precisa ter 04_observacoes.sql executado.
+    for e in data.get('observacoes') or []:
+        if e['record_id'] not in ids: raise ValueError('Evento de observação inconsistente')
+        # actor_id fica vazio: as contas do banco antigo não existem no novo.
+        values=[e['id'],e['record_id'],e['action'],e['actor'],e['reason'],json.dumps(obj(e['fields']),ensure_ascii=False),e['created_at']]
+        lines.append('insert into public.rede_obs_events(id,record_id,action,actor,reason,fields,created_at) values ('+','.join(map(sql,values))+');')
     lines+=['commit;',f'-- Conferência: {len(records)} registros e {len(history)} alterações.']
     pathlib.Path(target).write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(f'Gerado: {len(records)} registros e {len(history)} alterações.')
